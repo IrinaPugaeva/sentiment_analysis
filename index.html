@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!--
+  ISY503 Intelligent Systems - Assessment 3: Sentiment analysis web page
+
+  Aidana Makash - UI design for ISY503 Assessment 3 (page layout and simple
+  Neo-Brutalism styling with plain CSS).
+
+  Backend/API integration originally provided by Sovannara Hourn.
+  The JavaScript below (sending the review to /api/predict and reading the
+  answer) is reused from Sovannara's original index.html. I only changed the
+  text shown on the page, added a message for empty input, and replaced the
+  Tailwind classes with my own CSS so the page also works without internet.
+
+  The server (main.py) is by Sovannara Hourn and the trained model by Irina Pugaeva.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentiment Analysis</title>
+
+  <style>
+    /* Whole page: light yellow background and a simple font */
+    body {
+      background: #fff6d5;
+      color: #000000;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 40px 15px;
+    }
+
+    /* The one white box in the middle of the page */
+    .container {
+      max-width: 550px;
+      margin: 0 auto;              /* centres the box */
+      background: #ffffff;
+      border: 3px solid #000000;   /* thick black border (Neo-Brutalism) */
+      box-shadow: 8px 8px 0 #000000;   /* solid black "block" shadow */
+      padding: 25px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin: 0 0 10px 0;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 0 0 15px 0;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      padding: 10px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+      border: 3px solid #000000;
+      box-sizing: border-box;      /* keeps the box inside the container */
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      background: #ffd23f;         /* yellow accent colour */
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0 #000000;
+      cursor: pointer;
+    }
+
+    /* Grey button while the page waits for the answer */
+    button:disabled {
+      background: #cccccc;
+    }
+
+    /* The result box under the button */
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      border: 3px solid #000000;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* These classes are switched on by the JavaScript */
+    .hidden   { display: none; }
+    .positive { background: #a8e6a1; }   /* green for a positive review */
+    .negative { background: #ff9f9f; }   /* red for a negative review */
+    .error    { background: #ffd23f; }   /* yellow for a message */
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Sentiment Analysis</h1>
+    <p>Type or paste a product review, then click the button to see if it is positive or negative.</p>
+
+    <textarea id="text" placeholder="Example: Not bad at all, I would buy it again."></textarea>
+    <button id="btn" onclick="submitText()">Analyse Sentiment</button>
+
+    <div id="result" class="hidden"></div>
+  </div>
+
+  <script>
+    // Reused from Sovannara's original index.html (only the shown text is changed)
+    async function submitText() {
+      const textEl = document.getElementById('text');
+      const btn = document.getElementById('btn');
+      const resultEl = document.getElementById('result');
+
+      const text = textEl.value.trim();
+
+      // Added by Aidana: do not send empty text, show a message instead
+      if (!text) {
+        resultEl.className = 'error';
+        resultEl.innerText = 'Please type a review first.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = 'Analysing...';
+      resultEl.className = 'hidden';
+
+      try {
+        // Send the review to the server (main.py) as JSON
+        const res = await fetch('/api/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+
+        // The server found a problem (for example, the model is not loaded)
+        if (data.error) {
+          resultEl.className = 'error';
+          resultEl.innerText = 'Error: ' + data.error;
+          return;
+        }
+
+        // Show "Positive review" or "Negative review" and the confidence
+        const isPos = data.sentiment === 'positive';
+        const pct = (data.confidence * 100).toFixed(1);
+
+        resultEl.className = isPos ? 'positive' : 'negative';
+        resultEl.innerText = data.label + '\nConfidence: ' + pct + '%';
+      } catch (err) {
+        // The server could not be reached (for example, main.py is not running)
+        resultEl.className = 'error';
+        resultEl.innerText = 'Request failed. Please check that the server (main.py) is running.';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Analyse Sentiment';
+      }
+    }
+
+    // Ctrl+Enter (or Cmd+Enter on a Mac) also sends the review
+    document.getElementById('text').addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        submitText();
+      }
+    });
+  </script>
+
+</body>
+</html>
