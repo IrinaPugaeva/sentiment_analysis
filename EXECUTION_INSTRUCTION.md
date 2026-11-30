@@ -38,3 +38,5 @@ To run the final Web UI that use the trained model, you can use the below script
 ```bash
 python main.py
 ```
+
+After successful run, the script should open a browser and take you to the UI.
