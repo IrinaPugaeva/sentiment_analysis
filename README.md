@@ -18,8 +18,7 @@ Sarcasm is the weak spot: 6 of 12 phrases.
 
 ## Presentation
 
-https://laustu-my.sharepoint.com/:p:/g/personal/irina_pugaeva_student_torrens_edu_au/cQrShj-n-j--SJz8vJ6c-ppJEgUDqupiOz5QX54UnYdhcoviFg
-
+https://laustu-my.sharepoint.com/:p:/g/personal/irina_pugaeva_student_torrens_edu_au/cQq5vn1-mXsVSJEjDzDB2GpREgUDYMd6HPhrzZUKWjdQ_RO6mQ
 
 ## What is in the repository
 
