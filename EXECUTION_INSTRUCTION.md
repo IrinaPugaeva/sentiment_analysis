@@ -35,6 +35,8 @@ Once the notebook is opened, you can run the cells one by one.
 ## Run Sentimental Model w/ Web UI
 To run the final Web UI that use the trained model, you can use the below script.
 
+> **Note:** The first run requires an internet connection so `main.py` can fetch the base `google/electra-small-discriminator` configuration from Hugging Face before loading the fine-tuned weights from `model/sentiment_classifier.pt`. After the first run, it is cached locally.
+
 ```bash
 python main.py
 ```

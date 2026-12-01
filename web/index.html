@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  ISY503 Intelligent Systems - Assessment 3: Sentiment analysis web page
+
+  Aidana Makash - UI design for ISY503 Assessment 3 (page layout and simple
+  Neo-Brutalism styling with plain CSS).
+
+  Backend/API integration originally provided by Sovannara Hourn.
+  The JavaScript below (sending the review to /api/predict and /api/explain) 
+  while adding support for the upgraded ELECTRA model and word-impact highlighting.
+
+  The server (main.py) is by Sovannara Hourn and the trained model by Irina Pugaeva.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentiment Analysis</title>
+
+  <link href="index.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+  <div class="container">
+    <h1>Sentiment Analysis</h1>
+    <p>Input and Analyze a product review!</p>
+
+    <textarea id="text" placeholder="Example: Not bad at all, I would buy it again."></textarea>
+
+    <div class="meta-row">
+      <span id="wordCount">0 words</span>
+      <span id="wordLimitBadge" class="word-limit-badge">Explain covers up to 40 words</span>
+    </div>
+
+    <div class="actions">
+      <button id="btn" onclick="submitText()">Analyse Sentiment</button>
+      <button id="explainBtn" class="secondary" onclick="explainText()">Explain Words</button>
+    </div>
+
+    <div id="result" class="hidden"></div>
+    <div id="explain" class="hidden"></div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
