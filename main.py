@@ -24,7 +24,7 @@ LABELS = {0: "Negative review", 1: "Positive review"}
 
 
 class SentimentNetwork(nn.Module):
-    """ELECTRA encoder + dropout + linear classifier (SentimentClassifier in sentiment_bert.ipynb)."""
+    """ELECTRA encoder + dropout + linear classifier (SentimentClassifier in sentiment_analysis.ipynb)."""
 
     def __init__(self, model_name: str = BASE_MODEL, n_classes: int = 2, dropout: float = 0.1):
         super().__init__()
@@ -73,7 +73,7 @@ class SentimentClassifier:
             self.is_loaded = False
             self.load_error = (
                 f"Directory '{self.model_dir}' not found. "
-                "Please run sentiment_bert.ipynb to train and save the model first."
+                "Please run sentiment_analysis.ipynb to train and save the model first."
             )
             return False
 
@@ -82,7 +82,7 @@ class SentimentClassifier:
             self.is_loaded = False
             self.load_error = (
                 f"Model weights '{weights_path}' not found. "
-                "Please run sentiment_bert.ipynb to train and save the model first."
+                "Please run sentiment_analysis.ipynb to train and save the model first."
             )
             return False
 
@@ -164,7 +164,7 @@ class SentimentClassifier:
         return (logits[:, 1] - logits[:, 0]).numpy()
 
     def explain(self, text: str, n_rounds: int = 50, max_words: int = 40) -> dict:
-        """Colour each word by how much it moves the answer (section 17 of sentiment_bert.ipynb)."""
+        """Colour each word by how much it moves the answer (section 17 of sentiment_analysis.ipynb)."""
         if not self.is_loaded:
             return {"error": self.load_error or "Model is not loaded."}
 

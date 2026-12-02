@@ -27,7 +27,7 @@ To train the model locally, you can use the Jupyter Notebook file.
 Open terminal in the folder, and run the below script
 
 ```bash
-jupyter notebook sentiment_bert.ipynb
+jupyter notebook sentiment_analysis.ipynb
 ```
 
 Once the notebook is opened, you can run the cells one by one.
