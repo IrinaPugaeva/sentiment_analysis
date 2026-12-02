@@ -9,7 +9,7 @@ A neural network that reads a product review and answers **"Positive review"** o
 | Model | Validation accuracy | Test accuracy |
 |---|---|---|
 | TF-IDF + logistic regression (baseline) | 85.5% | 86.0% |
-| ELECTRA-small + our classifier | 94.5% | 92.5% |
+| ELECTRA-small + our classifier | 94.0% | 93.1% |
 
 The test set has 786 reviews, so one run can differ from another by about 2 points.
 
@@ -45,7 +45,7 @@ python main.py
 
 The page opens at http://127.0.0.1:8000. The first run needs internet.
 
-**Notebook.** Upload `sentiment_analysis.ipynb` to Google Colab, choose a GPU runtime and run all cells (training takes about 27 minutes), or open it in Jupyter or VS Code.
+**Notebook.** Upload `sentiment_analysis.ipynb` to Google Colab, choose a GPU runtime and run all cells (training takes about 7 minutes), or open it in Jupyter or VS Code.
 
 ## How it works
 
