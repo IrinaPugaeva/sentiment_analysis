@@ -20,11 +20,16 @@ Negation: 6 of 6 against 2 of 6. Sarcasm is the weak spot: 1 of 4.
 
 https://laustu-my.sharepoint.com/:p:/g/personal/irina_pugaeva_student_torrens_edu_au/cQq5vn1-mXsVSJEjDzDB2GpREgUDYMd6HPhrzZUKWjdQ_RO6mQ
 
+## Individual report
+
+https://laustu-my.sharepoint.com/:w:/g/personal/irina_pugaeva_student_torrens_edu_au/cQqMWe1uEMBzQ7VsqmiuRTp2EgUD0-l0cywxNS9VFKAlFfQ2WQ
+
 ## What is in the repository
 
 | File | What it is |
 |---|---|
 | `sentiment_analysis.ipynb` | The whole project: data, baseline, training, testing, fairness checks |
+| `artifacts/sentiment_analysis_notebook.pdf` | The same notebook as a PDF, with all code and outputs |
 | `model/` | The trained model (`sentiment_classifier.pt`) and its tokenizer |
 | `main.py` | The server: loads the model and answers the web page |
 | `web/` | The web page |
